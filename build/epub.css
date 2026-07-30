@@ -1,0 +1,97 @@
+/* Colophon — EPUB stylesheet
+   Principles: let the reading device own fonts and page color (dark-mode safe:
+   never set body background or text color; use currentColor and transparent
+   grays for accents). Mirror the print design language: centered openers,
+   short rules, italic pull quotes, bordered billboard boxes. */
+h1 {
+  text-align: center;
+  margin: 2.5em 0 1.5em 0;
+  font-weight: normal;
+  font-style: italic;
+  font-size: 1.6em;
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 2em 0 0.7em 0;
+  font-size: 0.95em;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h3 {
+  margin: 1.6em 0 0.5em 0;
+  font-size: 1em;
+  font-style: italic;
+  font-weight: normal;
+}
+
+p {
+  margin: 0;
+  text-indent: 1.4em;
+  line-height: 1.5;
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+h1 + p, h2 + p, h3 + p, div + p, blockquote + p, hr + p { text-indent: 0; }
+
+/* scene breaks */
+hr {
+  border: none;
+  border-top: 1px solid currentColor;
+  width: 15%;
+  margin: 1.6em auto;
+  opacity: 0.6;
+}
+
+blockquote {
+  margin: 1em 1.8em;
+  font-style: italic;
+  font-size: 0.95em;
+}
+
+/* pull quotes — centered italic between short rules */
+div.pullquote {
+  margin: 1.8em 1.5em;
+  padding: 0.9em 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.15em;
+  line-height: 1.45;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+}
+div.pullquote p { text-indent: 0; }
+
+/* billboard / signage quotations — bordered tinted box, dark-mode safe */
+div.billboard {
+  margin: 1.5em 1em;
+  padding: 0.9em 1.1em;
+  border: 1px solid currentColor;
+  background: rgba(128, 128, 128, 0.12);
+  font-size: 1.05em;
+  line-height: 1.5;
+}
+div.billboard p { text-indent: 0; }
+
+/* dial-notation numerals */
+span.lining { font-variant-numeric: lining-nums; }
+
+/* front matter blocks */
+div.dedication {
+  margin: 4em 1.5em;
+  text-align: center;
+  font-style: italic;
+  line-height: 1.7;
+}
+div.dedication p { text-indent: 0; margin-bottom: 1.4em; }
+
+div.epigraph { margin: 3.5em 1.8em; }
+div.epigraph p { text-indent: 0; }
+div.epigraph p.quote { font-style: italic; margin-bottom: 0.3em; }
+div.epigraph p.attribution { font-size: 0.85em; margin-bottom: 2em; }
+
+div.copyrightpage { font-size: 0.85em; line-height: 1.45; margin: 2em 0; }
+div.copyrightpage p { text-indent: 0; margin-bottom: 0.8em; }

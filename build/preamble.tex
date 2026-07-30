@@ -1,0 +1,170 @@
+% ---------------------------------------------------------------
+% Colophon — interior styling
+% Style brief: "between Modern Classic and Modern Minimal"
+%   - classic serif body (EB Garamond, optical sizes)
+%   - sans headings used sparingly (Source Sans 3)
+%   - large whitespace chapter openers, drop caps at chapter starts
+%   - minimal ornament: a single short rule on openers only
+%   - cream page tint on proof builds only (print paper is cream stock)
+%
+% Per-book knobs (running head, front matter text) live in build/book.tex
+% and build/frontmatter.tex; this file is the framework and should rarely
+% need editing for a new book.
+% ---------------------------------------------------------------
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lettrine}
+\usepackage{microtype}
+
+% ----- fonts ----------------------------------------------------
+% \ColophonFonts is injected by the Makefile as an absolute path to the
+% repo's fonts/ directory (pandoc runs the TeX engine in a temp dir, so a
+% relative path would not resolve). Fallback keeps hand-run builds working.
+\ifdefined\ColophonFonts\else\def\ColophonFonts{fonts/}\fi
+\setmainfont{EBGaramond12-Regular.otf}[
+  Path            = \ColophonFonts ,
+  ItalicFont      = EBGaramond12-Italic.otf ,
+  BoldFont        = EBGaramond-SemiBold.ttf ,
+  BoldItalicFont  = EBGaramond12-Italic.otf ,
+  BoldItalicFeatures = {FakeBold=1.5} ,
+  Numbers         = OldStyle ,
+  Ligatures       = TeX ]
+% NOTE: BoldFont is a real semibold file, not FakeBold synthesis — synthetic
+% bold renders on screen but some print drivers silently drop the heavier
+% stroke. Learned the hard way.
+\newfontfamily\scfont{EBGaramond12-AllSC.otf}[Path=\ColophonFonts]
+\newfontfamily\headingsans{SourceSans3-Regular.otf}[
+  Path     = \ColophonFonts ,
+  BoldFont = SourceSans3-Bold.otf ,
+  Scale    = 0.92 ]
+
+% ----- spacing & paragraph color -------------------------------
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\linespread{1.12}
+\frenchspacing
+\widowpenalty=9000
+\clubpenalty=9000
+\usepackage[defaultlines=2,all]{nowidow}
+
+% cream tint for proof builds (KDP print PDFs must NOT set page color)
+\definecolor{creampaper}{RGB}{250,246,233}
+\ifdefined\CreamProof
+  \pagecolor{creampaper}
+\fi
+
+% ----- suppress numbering; we manage the TOC ourselves ----------
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{0}
+% compact contents: all entries on one page
+\usepackage{tocloft}
+\setlength{\cftbeforechapskip}{0.45em}
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont}
+\renewcommand{\cftchapleader}{\hfill}
+
+% ----- headers ---------------------------------------------------
+% \ColophonRunningHead (the book's title, lowercase for the small-caps font)
+% is defined in build/book.tex.
+\ifdefined\ColophonRunningHead\else\def\ColophonRunningHead{colophon}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{{\small\thepage}\hspace{1.5em}{\scfont\small\ColophonRunningHead}}
+\fancyhead[RO]{{\scfont\small\rightmark}\hspace{1.5em}{\small\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+
+% ----- chapter openers ------------------------------------------
+% \bookchapter{KIND}{NUM}{Title}  e.g. \bookchapter{Chapter}{2}{Quiet Conventions}
+\newcommand{\bookchapter}[3]{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \markright{#3}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\makebox[1.6em][r]{#2}\hspace{0.8em}#3}%
+  \vspace*{1.6in}%
+  {\centering
+    {\headingsans\small\addfontfeature{LetterSpace=18.0}\MakeUppercase{#1 #2}\par}%
+    \vspace{0.9\baselineskip}%
+    {\centering\rule{2.2em}{0.4pt}\par}%
+    \vspace{1.1\baselineskip}%
+    {\fontsize{20.5}{25}\selectfont\itshape #3\par}%
+  \par}%
+  \vspace{2.4\baselineskip}%
+  \DropCapNext
+}
+
+% unnumbered front/back matter "chapters" (dedication, contents, etc.)
+\newcommand{\bookdivision}[1]{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \markright{#1}%
+  \vspace*{1.2in}%
+  {\centering{\headingsans\small\addfontfeature{LetterSpace=18.0}\MakeUppercase{#1}\par}%
+   \vspace{0.9\baselineskip}%
+   {\centering\rule{2.2em}{0.4pt}\par}\par}%
+  \vspace{1.6\baselineskip}%
+}
+
+% ----- drop caps -------------------------------------------------
+\renewcommand{\LettrineTextFont}{\normalfont} % lead-in word in normal casing, not small caps
+% The Lua filter wraps the first paragraph after each \bookchapter.
+\newcommand{\DropCapNext}{}  % marker consumed by the filter, no-op in TeX
+\newcommand{\bookdropcap}[2]{\lettrine[lines=3,loversize=0.05,lraise=0.0,findent=2pt,nindent=0pt]{#1}{#2}}
+% descender initials (J, Q): reserve clearance below the block
+\newcommand{\bookdropcapdeep}[2]{\lettrine[lines=3,depth=1,loversize=0.05,lraise=0.0,findent=2pt,nindent=0pt]{#1}{#2}}
+
+% ----- section styling (## and ###) ------------------------------
+\usepackage[indentafter]{titlesec}
+\titleformat{\section}
+  {\headingsans\bfseries\small\addfontfeature{LetterSpace=6.0}}
+  {}{0pt}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{1.8\baselineskip}{0.7\baselineskip}
+\titleformat{\subsection}
+  {\itshape\normalsize}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{1.3\baselineskip}{0.4\baselineskip}
+\titleformat{\subsubsection}
+  {\headingsans\scriptsize\addfontfeature{LetterSpace=6.0}}
+  {}{0pt}{\MakeUppercase}
+\titlespacing*{\subsubsection}{0pt}{1.3\baselineskip}{0.4\baselineskip}
+
+% ----- block quotes ----------------------------------------------
+\usepackage{mdframed}
+\renewenvironment{quote}
+  {\par\vspace{0.6\baselineskip}\begin{adjustwidth}{1.6em}{1.6em}\itshape\small}
+  {\end{adjustwidth}\vspace{0.6\baselineskip}\par}
+\usepackage{changepage} % adjustwidth
+
+% ----- lining figures for label-numerals --------------------------
+\newcommand{\dialnums}[1]{{\addfontfeature{Numbers=Lining}#1}}
+
+% ----- pull quotes --------------------------------------------------
+% unbreakable: the whole quote (rules included) is boxed, so it can never
+% straddle a page break — if it doesn't fit, the box moves to the next page.
+\newenvironment{bookpullquote}
+{\par\vspace{1.3\baselineskip}\noindent\begin{minipage}{\linewidth}\centering
+ \rule{2.2em}{0.4pt}\par\vspace{0.8\baselineskip}
+ \begin{minipage}{0.82\linewidth}\centering\fontsize{14}{19.5}\selectfont\itshape}
+{\end{minipage}\par\vspace{0.8\baselineskip}\rule{2.2em}{0.4pt}
+ \end{minipage}\par\vspace{1.3\baselineskip}}
+
+% ----- billboard / signage quotations ------------------------------
+% tinted block + hairline border, upright type one point up
+\definecolor{billboardbg}{RGB}{240,233,212}
+\ifdefined\CreamProof\else\definecolor{billboardbg}{RGB}{243,240,232}\fi
+\newmdenv[backgroundcolor=billboardbg,
+  linewidth=0.4pt, linecolor=black!65,
+  innertopmargin=0.9em, innerbottommargin=0.9em,
+  innerleftmargin=1.1em, innerrightmargin=1.1em,
+  skipabove=1.1\baselineskip, skipbelow=1.1\baselineskip]{billboardbox}
+\newcommand{\billboardtext}{\fontsize{12}{17}\selectfont\upshape}
+
+% ----- horizontal rules (scene breaks) ----------------------------
+\newcommand{\scenebreak}{\par\vspace{0.9\baselineskip}{\centering\rule{2.2em}{0.4pt}\par}\vspace{0.9\baselineskip}\par}
+
+% ----- misc -------------------------------------------------------
+\usepackage{etoolbox}
+\usepackage{emptypage}   % blank versos: no headers, no folios
+\renewcommand{\maketitle}{} % pandoc's default title page: suppressed (ours is in frontmatter.tex)
+\raggedbottom

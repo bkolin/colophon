@@ -1,0 +1,57 @@
+name: build sample book
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pandoc
+        run: |
+          curl -sfL -o /tmp/pandoc.deb \
+            https://github.com/jgm/pandoc/releases/download/3.6.3/pandoc-3.6.3-1-amd64.deb
+          sudo dpkg -i /tmp/pandoc.deb
+
+      - name: Install tectonic
+        run: |
+          curl -sfL -o /tmp/tectonic.tar.gz \
+            https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.15.0/tectonic-0.15.0-x86_64-unknown-linux-gnu.tar.gz
+          tar -xzf /tmp/tectonic.tar.gz -C /tmp
+          sudo mv /tmp/tectonic /usr/local/bin/
+
+      - name: Install librsvg, epubcheck, pypdf
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q librsvg2-bin epubcheck
+          pip install pypdf
+
+      - name: Cache tectonic bundle
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/Tectonic
+          key: tectonic-bundle-${{ runner.os }}
+
+      - name: Check note anchors
+        run: make check
+
+      - name: Build all formats
+        run: make all
+
+      - name: Generate index
+        run: make index
+
+      - name: Validate EPUB
+        run: epubcheck dist/field-guide.epub
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-book
+          path: |
+            dist/
+            manuscript/index.md

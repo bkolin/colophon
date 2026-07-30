@@ -1,0 +1,83 @@
+% ---------------------------------------------------------------
+% Front matter: half title, title page, copyright, dedication,
+% epigraph, contents. Inserted after \begin{document}.
+% This file is per-book: edit freely for your own title.
+% ---------------------------------------------------------------
+\frontmatter
+\pagestyle{empty}
+
+% ----- half title -----------------------------------------------
+\thispagestyle{empty}
+\vspace*{1.1in}
+{\centering
+  {\headingsans\small\addfontfeature{LetterSpace=20.0}\MakeUppercase{A Field Guide to the Printed Page}\par}
+\par}
+\cleardoublepage
+
+% ----- title page ------------------------------------------------
+\thispagestyle{empty}
+\vspace*{1.7in}
+{\centering
+  {\fontsize{27}{32}\selectfont A Field Guide to\\ the Printed Page\par}
+  \vspace{1.2\baselineskip}
+  {\centering\rule{2.2em}{0.4pt}\par}
+  \vspace{1.2\baselineskip}
+  {\fontsize{13}{18}\selectfont\itshape The Colophon Sample Book\par}
+  \vspace{2.6in}
+  {\headingsans\small\addfontfeature{LetterSpace=14.0}\MakeUppercase{The Colophon Project}\par}
+\par}
+\clearpage
+
+% ----- copyright page ---------------------------------------------
+\thispagestyle{empty}
+\vspace*{\fill}
+{\small\setlength{\parskip}{0.6\baselineskip}\noindent
+This sample manuscript is dedicated to the public domain under CC0 1.0.
+Copy it, gut it, replace it with your own book.
+
+\noindent The toolchain that built it is Colophon, MIT-licensed, at
+github.com/bkolin/colophon. The typefaces are EB Garamond and Source Sans 3,
+both under the SIL Open Font License.
+
+\noindent\textit{A note for those who read fine print:} this page is the
+book's colophon, the book was built with Colophon, and the sample exists so
+that sentence could be printed. Everything else is a bonus.
+
+\noindent Interior typeset in EB Garamond and Source Sans 3, and built with
+Colophon, \\ an open-source book-production toolchain (github.com/bkolin/colophon).
+\par}
+\cleardoublepage
+
+% ----- epigraph ------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{1.5in}
+\begin{adjustwidth}{2.2em}{2.2em}
+{\itshape Typography is the efficient means to an essentially utilitarian and
+only accidentally aesthetic end.}\par
+\vspace{0.5\baselineskip}
+{\small --- Stanley Morison, First Principles of Typography, 1930\par}
+\vspace{3.2\baselineskip}
+{\itshape Anyone who would letterspace lower case would steal sheep.}\par
+\vspace{0.5\baselineskip}
+{\small --- attributed to Frederic Goudy, in several tellings; the sheep are
+constant, the victim varies\par}
+\end{adjustwidth}
+\cleardoublepage
+
+% ----- contents ------------------------------------------------------
+% (front matter carries no running heads; fancy resumes at main matter)
+{\centering
+ \vspace*{0.5in}
+ {\headingsans\small\addfontfeature{LetterSpace=18.0}\MakeUppercase{Contents}\par}
+ \vspace{0.9\baselineskip}
+ {\centering\rule{2.2em}{0.4pt}\par}
+\par}
+\vspace{1.2\baselineskip}
+\makeatletter
+\renewcommand{\contentsname}{}
+\@starttoc{toc}
+\makeatother
+\cleardoublepage
+
+\mainmatter
+\pagestyle{fancy}

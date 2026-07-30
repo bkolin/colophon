@@ -1,0 +1,23 @@
+---
+title: "A Field Guide to the Printed Page"
+subtitle: "The Colophon Sample Book"
+author: "The Colophon Project"
+lang: en-US
+documentclass: book
+classoption:
+  - twoside
+  - openright
+fontsize: 11pt
+geometry:
+  - paperwidth=6in
+  - paperheight=9in
+  - inner=0.85in
+  - outer=0.6in
+  - top=0.75in
+  - bottom=0.85in
+  - headsep=0.2in
+  - footskip=0.35in
+linkcolor: black
+urlcolor: black
+citecolor: black
+---
