@@ -24,6 +24,7 @@ That builds the included sample book, *A Field Guide to the Printed Page* —
 a short manuscript whose chapters demonstrate and explain every feature of
 the toolchain — into `dist/` as proof PDF, paperback PDF, hardcover PDF, and
 EPUB. Open the proof PDF first; it is the sample book's own documentation.
+In other words: this repo includes a book-building book, for building books.
 
 **Requirements:** [pandoc](https://pandoc.org) 3.x,
 [Tectonic](https://tectonic-typesetting.github.io) (a self-contained XeLaTeX
