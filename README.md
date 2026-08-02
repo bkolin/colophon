@@ -71,6 +71,45 @@ generator, `epubcheck` to validate EPUBs.
   separate paperback/hardcover targets, dark-mode-safe EPUB CSS that defers
   fonts to the reading device.
 
+## Rituals
+
+Two composite targets bundle the habits that kept the original book honest:
+
+- **`make checkpoint`** — the pre-commit ritual. Verifies every note anchor,
+  rebuilds all four formats, then prints a stats block: per-chapter word
+  counts and the proof page count, compared against the last committed run
+  (`.colophon-state.json`) so a pagination shift is announced, not
+  discovered. From the sample book:
+
+  ```
+  manuscript:
+    01-the-page.md              514
+    02-quiet-conventions.md     520
+    03-back-of-the-book.md      535
+    appendix-a-glossary.md      309
+    notes.md                    372
+    about-colophon.md           142
+    total                     2,392
+  pages: 24 (unchanged)
+  ```
+
+  When the count moves, the last line becomes
+  `pages: 24 (was 22, +2 — spine width and any bound index references may
+  be affected)`.
+
+- **`make freeze`** — the publication-eve ritual. Fails on any leftover TK
+  marker or bracketed production note, verifies the index is bound, then
+  regenerates the index, rebuilds everything, and reports stats.
+
+- **`scripts/lint-prose.py`** — a warn-only prose linter: sentences of 50+
+  words (citation abbreviations like *v.* and *U.S.* don't fool it), plus
+  opt-in budgets for em-dash density (`--dash-budget 9`) and double-coloned
+  sentences (`--double-colon`). It never fails the build unless you ask
+  (`--strict`); style is judgment, and the tool only points.
+
+To run the anchor check automatically before every commit:
+`git config core.hooksPath hooks`.
+
 ## Layout
 
 ```
@@ -79,7 +118,9 @@ build/       framework: preamble.tex, filters.lua, epub.css
              epub-frontmatter.md, index-terms.py
 manuscript/  your chapters, notes.md, generated index.md
 fonts/       EB Garamond + Source Sans 3 (OFL, included)
-scripts/     make-index.py, check-anchors.py
+scripts/     make-index.py, check-anchors.py, check-freeze.py,
+             book-stats.py, lint-prose.py
+hooks/       opt-in git hooks (git config core.hooksPath hooks)
 covers/      cover.svg -> EPUB cover (print covers are made separately
              to your printer's spine-width spec)
 dist/        output (gitignored)

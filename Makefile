@@ -7,6 +7,11 @@
 #   make index      -> regenerate manuscript/index.md from the paperback PDF
 #   make check      -> verify note anchors against chapter text
 #   make all        -> proof + paperback + hardcover + epub
+#   make checkpoint -> the pre-commit ritual: anchors verified, all formats
+#                      rebuilt, stats reported (word counts, proof page count
+#                      vs the last recorded run)
+#   make freeze     -> the publication-eve ritual: no TKs, no production
+#                      notes, index regenerated and bound, everything rebuilt
 #
 # Paperback and hardcover share trim (6x9) and interior; they are separate
 # targets so they can diverge later (edition line, gutter, page-count rules).
@@ -47,7 +52,7 @@ PDF_OPTS := $(BUILD)/metadata.yaml $(CHAPTERS) \
   -H $(BUILD)/preamble.tex \
   -B $(BUILD)/frontmatter.tex
 
-.PHONY: all proof print paperback hardcover epub index check clean
+.PHONY: all proof print paperback hardcover epub index check checkpoint freeze clean
 
 all: proof paperback hardcover epub
 
@@ -86,6 +91,18 @@ index: paperback
 
 check:
 	python3 scripts/check-anchors.py
+
+# Pre-commit ritual: anchors verified, all formats rebuilt, stats reported.
+checkpoint: check all
+	python3 scripts/book-stats.py
+
+# Publication-eve ritual: no TKs, no bracketed production notes, index
+# regenerated and bound at the end of the book, everything rebuilt.
+freeze: check
+	python3 scripts/check-freeze.py
+	$(MAKE) index
+	$(MAKE) proof paperback hardcover epub
+	python3 scripts/book-stats.py
 
 clean:
 	rm -rf $(DIST)

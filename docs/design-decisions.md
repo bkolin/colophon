@@ -91,4 +91,46 @@ touching the proof loop.
 **Page freeze is a ritual, not a moment.** Strip production notes, run the
 anchor checker over every chapter, rebuild, regenerate the index, bind it,
 rebuild again, and only then trust a page number anywhere. The sample book
-ships frozen, with its index bound, so you can see the end state.
+ships frozen, with its index bound, so you can see the end state. The ritual
+was performed by hand for the original book; `make freeze` now performs it,
+because a ritual that lives in someone's head is a ritual that gets skipped
+once, on the worst possible night.
+
+**`make checkpoint` is the pre-commit ritual as one command.** Anchors
+verified, all four formats rebuilt, word counts and proof page count
+reported. The point is not the report; the point is that checking became
+reflexive. The phrase-keyed apparatus is only trustworthy because
+verification costs one command run out of habit — not because anyone is
+careful, and not because anyone remembers. The proof page count is compared
+against the last run, recorded in a committed `.colophon-state.json`, so a
+pagination shift announces itself in the terminal and again in the diff.
+Page count is not trivia: it sets the spine width your cover must be built
+to, and after freeze it is what every bound index reference stands on.
+
+**The prose linter warns; it never decides.** `lint-prose.py` surfaces
+sentences of fifty words and up (masking the dots in *v.*, *U.S.*, *Sept.*
+and their kin first, so legal citations don't read as sentence breaks), and
+will meter em-dash density or double-coloned sentences if asked. It exits 0
+regardless, unless you opt into `--strict`. Sentence length and dash
+density are editorial judgment; a fifty-word sentence is sometimes exactly
+right. A style tool that fails the build gets its budgets negotiated
+upward until it is noise, or gets deleted. One that only points gets read.
+CI runs it warn-only for the same reason: visible in the log, never a red X.
+
+**`make freeze` is the publication-eve debris sweep.** Every TK marker and
+every bracketed production note (`[verify this quote]`, `[cite]`) is hunted
+mechanically before the index is regenerated and everything rebuilds. Eyes
+are the wrong tool for this: a human reading proofs has learned to skim past
+their own scaffolding, which is precisely what makes it scaffolding. The
+sweep also refuses to freeze unless the index exists and is actually bound
+into the print targets — because a printed page number is a promise, and
+the freeze is the moment the book starts making them.
+
+**The pre-commit hook is opt-in reflexiveness.** `hooks/pre-commit` runs
+the anchor checker and blocks the commit if it fails; enabling it is one
+line (`git config core.hooksPath hooks`) and deliberately not automatic —
+cloning a repository should never conscript your git configuration. But
+once enabled, the cheapest check in the toolchain runs at the moment that
+matters, without anyone deciding to run it. That is the theme of this whole
+section: every guarantee here is a check that became a habit, then a habit
+that became a command.

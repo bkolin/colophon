@@ -1,0 +1,13 @@
+#!/bin/sh
+# Opt-in pre-commit hook: blocks the commit if any note anchor has drifted.
+#
+# Scope: runs `make check` only (the anchor checker — fast, no rebuild).
+# The full pre-commit ritual is `make checkpoint`; this hook is the floor,
+# not the ceiling. Enable with:
+#
+#   git config core.hooksPath hooks
+#
+if ! make check; then
+    echo "pre-commit: make check failed — commit blocked" >&2
+    exit 1
+fi

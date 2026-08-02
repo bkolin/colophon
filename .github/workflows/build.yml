@@ -39,6 +39,9 @@ jobs:
       - name: Check note anchors
         run: make check
 
+      - name: Lint prose (warn-only)
+        run: python3 scripts/lint-prose.py || true
+
       - name: Build all formats
         run: make all
 
