@@ -76,6 +76,14 @@ function Div(el)
     blocks:insert(pandoc.RawBlock('latex', '\\end{bookpullquote}'))
     return blocks
   end
+  if el.classes:includes('center') then
+    local blocks = pandoc.List:new{
+      pandoc.RawBlock('latex', '\\begin{center}')
+    }
+    for _, b in ipairs(el.content) do blocks:insert(b) end
+    blocks:insert(pandoc.RawBlock('latex', '\\end{center}'))
+    return blocks
+  end
   if el.classes:includes('billboard') then
     local blocks = pandoc.List:new{
       pandoc.RawBlock('latex', '\\begin{billboardbox}\\billboardtext')
@@ -89,4 +97,14 @@ end
 function HorizontalRule()
   if not is_latex then return nil end
   return pandoc.RawBlock('latex', '\\scenebreak')
+end
+
+-- .qr images: one markdown image serves both formats — EPUB embeds the SVG,
+-- print swaps it for the pre-converted vector PDF (tectonic cannot read SVG).
+function Image(el)
+  if not is_latex then return nil end
+  if el.classes:includes('qr') then
+    el.src = el.src:gsub('%.svg$', '.pdf')
+    return el
+  end
 end

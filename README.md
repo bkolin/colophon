@@ -55,6 +55,9 @@ generator, `epubcheck` to validate EPUBs.
   CSS from the same markup.
 - **Old-style figures** in body text, with `[1848]{.lining}` spans where
   lining figures must align.
+- **`::: center` divs and `.qr` images** — one markdown image serves both
+  formats (EPUB embeds the SVG; print swaps in a pre-converted vector PDF),
+  built for QR codes that link a printed book to its living web page.
 - **Real bold.** The semibold is an actual font file, not synthetic
   emboldening — synthetic bold renders on screen and silently vanishes on
   some print drivers.

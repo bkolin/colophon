@@ -79,6 +79,11 @@ div.billboard p { text-indent: 0; }
 /* dial-notation numerals */
 span.lining { font-variant-numeric: lining-nums; }
 
+/* centered blocks (e.g. a QR code with its URL) */
+div.center { text-align: center; margin: 1.5em 0; }
+div.center p { text-indent: 0; }
+div.center img { max-width: 40%; }
+
 /* front matter blocks */
 div.dedication {
   margin: 4em 1.5em;
