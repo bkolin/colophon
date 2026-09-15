@@ -20,6 +20,10 @@
 # BOOK is the dist filename slug. Chapter order is defined here and only here.
 
 BOOK     := field-guide
+# Per-edition ISBNs (KDP-assigned; leave empty until you have them).
+# Injected into the copyright page if build/frontmatter.tex uses \BookISBN.
+ISBN_PAPERBACK :=
+ISBN_HARDCOVER :=
 PANDOC   := pandoc
 ENGINE   := tectonic
 DIST     := dist
@@ -65,10 +69,12 @@ proof: | $(DIST)
 
 paperback: | $(DIST)
 	$(PANDOC) $(PDF_OPTS) $(PRINT_EXTRAS) -M edition=paperback \
+	  $(if $(ISBN_PAPERBACK),-V header-includes='\def\BookISBN{$(ISBN_PAPERBACK)}') \
 	  -o $(DIST)/$(BOOK)-paperback.pdf
 
 hardcover: | $(DIST)
 	$(PANDOC) $(PDF_OPTS) $(PRINT_EXTRAS) -M edition=hardcover \
+	  $(if $(ISBN_HARDCOVER),-V header-includes='\def\BookISBN{$(ISBN_HARDCOVER)}') \
 	  -o $(DIST)/$(BOOK)-hardcover.pdf
 
 print: paperback

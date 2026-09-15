@@ -44,6 +44,15 @@ generator, `epubcheck` to validate EPUBs.
    `build/epub-frontmatter.md`.
 4. `make all`.
 
+## What it looks like
+
+| Chapter opener | Pull quote | Generated index |
+|---|---|---|
+| ![Chapter opener with drop cap](docs/images/opener.png) | ![Unbreakable pull quote](docs/images/pullquote.png) | ![Folio-aware generated index](docs/images/index.png) |
+
+Every page above is the sample book building itself on a clean machine —
+the same output CI produces on every commit.
+
 ## What you get
 
 - **Book typography as reviewable code.** Drop caps (with descender
