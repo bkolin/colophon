@@ -100,3 +100,54 @@ div.epigraph p.attribution { font-size: 0.85em; margin-bottom: 2em; }
 
 div.copyrightpage { font-size: 0.85em; line-height: 1.45; margin: 2em 0; }
 div.copyrightpage p { text-indent: 0; margin-bottom: 0.8em; }
+
+/* ---- pandoc-generated title page (section.titlepage) ---- */
+section.titlepage {
+  text-align: center;
+  margin: 15% 0 0 0;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+section.titlepage h1.title {
+  font-style: normal;
+  font-size: 2em;
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 2em 0 0.4em 0;
+}
+section.titlepage p.subtitle {
+  font-style: italic;
+  font-size: 1.15em;
+  text-align: center;
+  text-indent: 0;
+  margin: 0.9em 8%;
+  line-height: 1.45;
+}
+section.titlepage p.author {
+  text-align: center;
+  text-indent: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.85em;
+  margin-top: 4.5em;
+}
+
+/* ---- pandoc-generated navigation TOC (nav#toc) ---- */
+nav#toc ol.toc {
+  list-style: none;
+  padding: 0;
+  margin: 1.2em 0;
+}
+nav#toc ol.toc li {
+  margin: 0.55em 0;
+  text-align: left;
+  text-indent: 0;
+  line-height: 1.35;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+nav#toc a {
+  text-decoration: none;
+  color: inherit;
+  border-bottom: none;
+}
