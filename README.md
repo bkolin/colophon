@@ -6,10 +6,11 @@ and a validated EPUB come out.
 
 > *colophon* (n.) — the note in a book describing how the book was made.
 
-Colophon was extracted from the pipeline that built *Jury Nullification:
-Power, Controversy, and the Future of Citizen Justice* by Benjamin Kolin — a
-real book, sold in the usual places, whose every page went through exactly
-this machinery. Nothing here is speculative tooling; every feature exists
+Colophon was extracted from the pipeline that built [*Jury Nullification:
+Power, Controversy, and the Future of Citizen
+Justice*](https://www.amazon.com/dp/B0HX7Z12TV) by Benjamin Kolin — a real
+book, on Amazon in paperback, hardcover, and ebook, whose every page went
+through exactly this machinery. Nothing here is speculative tooling; every feature exists
 because a shipping book needed it.
 
 ## Quickstart
