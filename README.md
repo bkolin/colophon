@@ -148,3 +148,11 @@ the sample manuscript CC0 — see `LICENSE` for the map.
 
 Colophon is maintained casually, in the sense that a book was shipped with
 it and then it was shared. Issues and PRs are welcome; promises are not made.
+
+---
+
+*Why "Colophon"? A colophon is the note a well-made book carries about its
+own making — typefaces, paper, printer. This toolchain is named for the one
+place every book it builds will mention it: the first book it built says
+"built with Colophon" in its colophon, which is also this sentence's favorite
+sentence.*
